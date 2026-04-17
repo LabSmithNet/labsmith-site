@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="LabSmith Star Forge">
+  <circle cx="100" cy="100" r="95" fill="#1C2B1A" />
+  <circle cx="100" cy="100" r="90" fill="none" stroke="#A8C490" stroke-width="2.5" />
+  <polygon points="100,28 37.65,136 162.35,136" fill="none" stroke="#A8C490" stroke-width="3" stroke-linejoin="round" />
+  <polygon points="100,172 162.35,64 37.65,64" fill="none" stroke="#A8C490" stroke-width="3" stroke-linejoin="round" />
+  <circle cx="100" cy="28" r="8" fill="#A8C490" />
+  <circle cx="162.35" cy="64" r="8" fill="#A8C490" />
+  <circle cx="162.35" cy="136" r="8" fill="#A8C490" />
+  <circle cx="100" cy="172" r="8" fill="#A8C490" />
+  <circle cx="37.65" cy="136" r="8" fill="#A8C490" />
+  <circle cx="37.65" cy="64" r="8" fill="#A8C490" />
+  <circle cx="100" cy="100" r="10" fill="none" stroke="#A8C490" stroke-width="2" />
+  <circle cx="100" cy="100" r="4" fill="#A8C490" />
+</svg>

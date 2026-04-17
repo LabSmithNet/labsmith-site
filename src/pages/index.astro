@@ -1,0 +1,272 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StarForge from '../components/StarForge.astro';
+
+/*
+  Resume landing page — /
+  Data pulled from Mycroft-Vault Context-Resume.md (career history canonical).
+
+  VERIFY-BEFORE-SHIP items (scan HTML comments for "TODO"):
+    - Rackspace title — placeholder "Network Security Engineer"; confirm the real Rackspace title
+    - Rackspace and C-Serv exact date ranges
+    - 1-2 more concrete iRules engagement bullets for Rackspace
+    - Rackspace scope numbers (device count, customer count, team size)
+    - Resolve Tech Solutions project bullets
+    - Email on page (currently dave@labsmith.net — confirm with Dave)
+*/
+
+const title = 'David Smith · F5 Engineer · LabSmith.net';
+const description = 'F5 Networks engineer in Dallas, TX. Application delivery, load balancing, iRules, TLS migrations — consulting as LabSmith.net.';
+
+const experience = [
+  {
+    role: 'Independent Study & Consulting DBA',
+    employer: 'LabSmith.net',
+    location: 'Dallas, TX',
+    dates: 'Dec 2025 – Present',
+    bullets: [
+      'Deep-dive lab on TLS 1.3 health monitor behavior and In-TMM monitoring — full NGINX + BIG-IP VE topology in GNS3 with strict SNI enforcement.',
+      'Published "A TLS 1.3 Question That Probably Cost Me a Job" — practitioner walkthrough with tshark before/after and F5 KB references.',
+      'Scaffolded LabSmith.net consulting presence — brand, proposal templates, CRM-style client pipeline.',
+    ],
+  },
+  {
+    role: 'F5 Professional Services Engineer',
+    // TODO: Confirm C-Serv exact start date. Estimated ~Feb 2022.
+    employer: 'C-Serv',
+    location: 'Remote',
+    dates: '2022 – Dec 2025',
+    bullets: [
+      'F5 BIG-IP Professional Services delivery across enterprise customer environments — implementations, upgrades, and remediation on live load-balancing infrastructure.',
+      'Hardware and platform migrations — iSeries and rSeries refreshes, VIPRION decommissions, and Viprion-to-rSeries cutovers with HA sync, cert migration, and iRule compatibility checks through the transition.',
+      'Version upgrades across v13 → v15 → v17 — TMOS pre-flight qkview analysis, cipher/TLS change audits, scripted rollback plans, and cutover during customer change windows.',
+      'Config migrations between appliances and virtual editions — UCS-driven moves where sensible, bigip.conf surgery where not.',
+      // TODO: 1-2 specific engagement examples worth calling out by industry/scope (without naming customers)
+    ],
+  },
+  {
+    role: 'Network Security Engineer',
+    // TODO: Confirm the exact Rackspace title. Placeholder is "Network Security Engineer"
+    //       — Dave asked to remove "Senior" (never held it). Real title may be different.
+    // TODO: Confirm Rackspace exact dates. Estimated Jun 2013 – Feb 2022.
+    employer: 'Rackspace',
+    location: 'Remote',
+    dates: '2013 – 2022',
+    bullets: [
+      'Application delivery lead across a multi-tenant managed-hosting platform — F5 BIG-IP (LTM) alongside Brocade ADX.',
+      'iRules development for header manipulation, traffic steering, and session persistence problems that plain profiles could not solve.',
+      'SSL offload at scale — profile design, cipher selection, and cert lifecycle across the fleet.',
+      'Packet-level troubleshooting with Wireshark / tcpdump on everything from TCP handshake failures to TLS alert storms.',
+      'Recognized as go-to application-delivery resource; mentored junior engineers into production-ready on-call rotation.',
+      // TODO: Approximate device count / customer count / team size over the 9-year tenure
+    ],
+  },
+  {
+    role: 'Network Security Administrator',
+    employer: 'Resolve Tech Solutions',
+    location: 'Irving, TX',
+    dates: 'Mar 2011 – May 2013',
+    bullets: [
+      'Network and security operations — firewall administration, VPN connectivity, and IDS/IPS tuning for enterprise customers.',
+      // TODO: Add 1-2 specific project bullets
+    ],
+  },
+  {
+    role: 'Systems Administrator',
+    employer: 'Applied Concepts Inc. (Stalker Radar)',
+    location: 'Plano, TX',
+    dates: 'Feb 2000 – Mar 2011',
+    bullets: [
+      'Owned the full IT stack for the police-radar manufacturer over 11 years — systems, networking, and security for a small shop with a broad scope.',
+      'Cisco ASA firewalls, Exchange, DNS, web, and database hosting — end-to-end ownership from hardware up through application layer.',
+      'The memorable one: yes, the radar-gun company. Small enough to touch everything. Big enough to matter.',
+    ],
+  },
+  {
+    role: 'Desktop Application Support Technician',
+    employer: 'MCI WorldCom',
+    location: 'Richardson, TX',
+    dates: 'Apr 1998 – Jan 2000',
+    bullets: [
+      'Desktop and application support at the telecom scale — where "learning to troubleshoot under pressure" was the actual job description.',
+    ],
+  },
+];
+
+const skills = [
+  {
+    group: 'Application Delivery & Load Balancing',
+    items: ['F5 BIG-IP LTM', 'BIG-IP DNS (GTM)', 'iRules', 'Server & Client SSL profiles', 'SSL offload', 'Health monitors (bigd & In-TMM)', 'Brocade ADX (legacy)'],
+  },
+  {
+    group: 'Networking & Security',
+    items: ['TLS 1.0 – 1.3, SNI, cipher suites', 'HTTP/1.1, HTTP/2', 'DNS', 'Cisco ASA', 'TCP/IP fundamentals'],
+  },
+  {
+    group: 'Operating Systems & Scripting',
+    items: ['Linux (Ubuntu, Debian, RHEL family)', 'Bash', 'Python', 'PowerShell', 'Windows Server administration'],
+  },
+  {
+    group: 'Tooling & Observability',
+    items: ['Wireshark / tshark', 'tcpdump', 'SSLKEYLOGFILE decryption', 'KVM', 'GNS3', 'Docker'],
+  },
+];
+
+// F5 active certs (both current as of 2026-04-17)
+const activeCerts = [
+  { name: 'F5 Certified Administrator, BIG-IP (F5-CA)', dates: '2022 – 2027' },
+  { name: 'F5 Certified Technical Specialist, BIG-IP DNS (F5-CTS)', dates: '2025 – 2027' },
+];
+
+const lapsedCerts = [
+  { name: 'CISSP (ISC2)', dates: '2013 – 2016' },
+  { name: 'AWS Certified Solutions Architect – Associate', dates: '2019 – 2022' },
+  { name: 'CCNA', dates: 'expired' },
+  { name: 'CCNA Security', dates: 'expired' },
+  { name: 'CompTIA Security+', dates: 'expired' },
+  { name: 'CompTIA Network+', dates: 'expired' },
+];
+
+const education = [
+  { school: 'Southern Methodist University', detail: 'MCSE Program (1999), MSDBA Program (2000) — School of Engineering and Applied Science' },
+  { school: 'Collin County Community College', detail: 'Unix Administration' },
+  { school: 'Alamo Colleges District', detail: 'Wireshark Packet Analysis' },
+  { school: 'CCNP Switch', detail: 'Coursework' },
+  { school: 'Ethical Hacking', detail: 'CEH preparation' },
+];
+---
+
+<BaseLayout title={title} description={description} showHeader={false}>
+  <!-- Hero -->
+  <section class="resume-hero">
+    <div class="container">
+      <div class="hero-grid">
+        <StarForge size={128} variant="dark" />
+        <div>
+          <h1>David Smith</h1>
+          <p class="title">F5 Networks Engineer &middot; Dallas, TX</p>
+          <p class="mic-drop">
+            The engineer you call when the project is complex and the margin for error is zero.
+          </p>
+          <div class="hero-contact">
+            <a href="mailto:david@labsmith.net">david@labsmith.net</a>
+            <a href="https://www.linkedin.com/in/davidsmith-labsmith/" rel="me">LinkedIn</a>
+            <a href="https://community.f5.com/users/labsmith/417558" rel="me">F5 DevCentral</a>
+            <a href="https://github.com/LabSmithNet">GitHub</a>
+            <a href="/articles/">Articles</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="section">
+    <div class="container-narrow">
+      <h2>Summary</h2>
+      <p>
+        Twenty-plus years in the infrastructure trenches — nine of them running application delivery
+        at a managed-hosting provider, then Professional Services out in customer environments.
+        I run F5 BIG-IP from the CLI and Wireshark from muscle memory. I read packets before I read
+        ticket titles. Small-shop generalist roots, enterprise-scale F5 instincts.
+      </p>
+      <p>
+        Trading as <strong>LabSmith.net</strong> for consulting engagements — F5 BIG-IP implementations,
+        hardware and version migrations, TLS migrations, iRules work, and the kind of load-balancer
+        troubleshooting that needs someone who can draw the handshake on a whiteboard and then
+        confirm it on the wire.
+      </p>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="section section-tint">
+    <div class="container">
+      <h2>Technical Skills</h2>
+      <div class="skills-grid">
+        {skills.map((g) => (
+          <div class="skill-group">
+            <h4>{g.group}</h4>
+            <ul>
+              {g.items.map((it) => <li>{it}</li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section class="section">
+    <div class="container-narrow">
+      <h2>Professional Experience</h2>
+      {experience.map((e) => (
+        <div class="role">
+          <div class="role-head">
+            <span class="role-title">{e.role}</span>
+            <span class="role-meta">{e.dates}</span>
+          </div>
+          <div class="role-employer">{e.employer} &middot; <span style="color: var(--ls-accent); font-weight: 400;">{e.location}</span></div>
+          <ul>
+            {e.bullets.map((b) => <li>{b}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="section section-tint">
+    <div class="container-narrow">
+      <h2>Certifications</h2>
+
+      <h4>Active</h4>
+      <ul class="cert-list">
+        {activeCerts.map((c) => (
+          <li><span>{c.name}</span><span class="role-meta">{c.dates}</span></li>
+        ))}
+      </ul>
+
+      <h4 style="margin-top: 1.5rem;">Prior &amp; Lapsed</h4>
+      <p style="font-size: 0.95rem; color: var(--ls-accent); margin-bottom: 0.75rem;">
+        Listed because the knowledge didn't lapse with the paper. Security fundamentals from
+        CISSP, cloud fluency from AWS, and the routing/switching base from the Cisco and CompTIA
+        tracks all inform how I approach every engagement.
+      </p>
+      <ul class="cert-list">
+        {lapsedCerts.map((c) => (
+          <li class="lapsed">
+            <span>{c.name}</span>
+            <span class="cert-note">{c.dates}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section class="section">
+    <div class="container-narrow">
+      <h2>Education &amp; Training</h2>
+      <ul style="list-style: none; padding: 0; margin: 0;">
+        {education.map((ed) => (
+          <li style="padding: 0.6rem 0; border-bottom: 1px dashed var(--ls-rule);">
+            <strong style="color: var(--ls-primary);">{ed.school}</strong>
+            <span style="color: var(--ls-body);"> &mdash; {ed.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Latest article callout -->
+  <section class="section section-dark">
+    <div class="container-narrow" style="text-align: center;">
+      <h2>Recent Writing</h2>
+      <p style="font-size: 1.15rem; margin-bottom: 1.5rem;">
+        Published walkthroughs from the lab — packet captures, configs, the side-quest corrections.
+      </p>
+      <a href="/articles/" class="btn" style="background: var(--ls-highlight); color: var(--ls-bg-dark); border-color: var(--ls-highlight);">Read the articles →</a>
+    </div>
+  </section>
+</BaseLayout>

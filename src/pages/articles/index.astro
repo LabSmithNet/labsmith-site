@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title="Articles · LabSmith"
+  description="Practitioner writing on F5 BIG-IP, TLS, load balancing, and the rest of the application-delivery stack."
+>
+  <section class="section">
+    <div class="container-narrow">
+      <h1>Articles</h1>
+      <p style="color: var(--ls-accent); font-size: 1.1rem; margin-bottom: 2rem;">
+        Walkthroughs from the lab. Configs that worked, captures that proved it, and the side-quest
+        corrections that saved me from shipping something wrong.
+      </p>
+
+      {articles.length === 0 && (
+        <p style="padding: 2rem 0; color: var(--ls-accent);">No articles yet. Check back soon.</p>
+      )}
+
+      {articles.map((a) => (
+        <a href={`/articles/${a.id}/`} class="article-card">
+          <div class="meta">
+            <time datetime={a.data.pubDate.toISOString()}>{fmt(a.data.pubDate)}</time>
+            {a.data.tags.length > 0 && (
+              <>
+                {' '}&middot;{' '}
+                {a.data.tags.map((t, i) => (
+                  <>
+                    <span>{t}</span>{i < a.data.tags.length - 1 ? ', ' : ''}
+                  </>
+                ))}
+              </>
+            )}
+          </div>
+          <h3>{a.data.title}</h3>
+          <p>{a.data.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

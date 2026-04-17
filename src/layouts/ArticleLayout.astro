@@ -1,0 +1,71 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Giscus from '../components/Giscus.astro';
+
+interface Props {
+  frontmatter: {
+    title: string;
+    description: string;
+    pubDate: Date;
+    updatedDate?: Date;
+    heroImage?: string;
+    tags?: string[];
+  };
+}
+
+const { frontmatter } = Astro.props;
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+---
+
+<BaseLayout
+  title={`${frontmatter.title} · LabSmith`}
+  description={frontmatter.description}
+  ogImage={frontmatter.heroImage ?? '/images/og-default.png'}
+>
+  <article class="container-narrow section">
+    <header class="article-header">
+      {frontmatter.tags && frontmatter.tags.length > 0 && (
+        <div class="article-tags">
+          {frontmatter.tags.map((t) => <span class="tag">{t}</span>)}
+        </div>
+      )}
+      <h1>{frontmatter.title}</h1>
+      <p class="article-meta">
+        <time datetime={frontmatter.pubDate.toISOString()}>{fmt(frontmatter.pubDate)}</time>
+        {frontmatter.updatedDate && (
+          <>
+            {' '}&middot; updated{' '}
+            <time datetime={frontmatter.updatedDate.toISOString()}>{fmt(frontmatter.updatedDate)}</time>
+          </>
+        )}
+      </p>
+      {frontmatter.heroImage && (
+        <img src={frontmatter.heroImage} alt="" class="article-hero" />
+      )}
+    </header>
+
+    <div class="prose">
+      <slot />
+    </div>
+
+    <Giscus />
+  </article>
+</BaseLayout>
+
+<style>
+  .article-header { margin-bottom: 2rem; }
+  .article-tags { margin-bottom: 1rem; }
+  .article-meta {
+    color: var(--ls-accent);
+    font-size: 0.95rem;
+    margin: 0.5rem 0 1.5rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .article-hero {
+    margin: 1.5rem 0 0;
+    border-radius: var(--ls-radius);
+    border: 1px solid var(--ls-border);
+  }
+</style>

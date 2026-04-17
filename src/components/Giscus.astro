@@ -1,0 +1,59 @@
+---
+// Giscus.astro — GitHub Discussions-backed comments + reactions
+//
+// BEFORE THIS WORKS YOU NEED TO:
+//   1. Push this repo to github.com/LabSmithNet/labsmith-site (must be public).
+//   2. Repo Settings → General → Features → enable Discussions.
+//   3. Install the Giscus GitHub App (https://github.com/apps/giscus) on the repo.
+//   4. Visit https://giscus.app/ and fill in the form. Grab these values:
+//         data-repo-id       (stable id for the repo)
+//         data-category-id   (stable id for the Discussion category, e.g. "Announcements")
+//   5. Paste those values in below, replacing the TODO placeholders.
+//
+// Until you do step 5, the widget will render but comments will fail to load.
+---
+
+<section class="comments">
+  <h3>Comments</h3>
+  <p class="comments-note">
+    Comments are powered by GitHub Discussions via
+    <a href="https://giscus.app" rel="noopener">Giscus</a>.
+    Sign in with your GitHub account to leave a reply or a reaction.
+  </p>
+
+  <script
+    src="https://giscus.app/client.js"
+    data-repo="LabSmithNet/labsmith-site"
+    data-repo-id="TODO_REPO_ID"
+    data-category="Announcements"
+    data-category-id="TODO_CATEGORY_ID"
+    data-mapping="pathname"
+    data-strict="0"
+    data-reactions-enabled="1"
+    data-emit-metadata="0"
+    data-input-position="top"
+    data-theme="light"
+    data-lang="en"
+    data-loading="lazy"
+    crossorigin="anonymous"
+    async
+  ></script>
+</section>
+
+<style>
+  .comments {
+    margin-top: 3.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--ls-border);
+  }
+  .comments h3 {
+    font-family: var(--ls-font-display);
+    color: var(--ls-primary);
+    margin-bottom: 0.5rem;
+  }
+  .comments-note {
+    font-size: 0.925rem;
+    color: var(--ls-accent);
+    margin-bottom: 1.5rem;
+  }
+</style>

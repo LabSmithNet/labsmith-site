@@ -1,0 +1,95 @@
+---
+// StarForge.astro — the LabSmith hexagram symbol, v3.
+//
+// Geometry (viewBox 200x200, center 100,100):
+//   Outer solid ring          r = 90   (sits outside the tips, does NOT touch them)
+//   Dashed MESH ring          r = 72   (passes through the 6 star tips — mesh topology)
+//   Hexagram outer radius     r = 72   (six triangle tips)
+//   Dashed HUB spokes         tip (r=72) → center-ring edge (r=10) — six of them
+//   Star-tip dots             r = 7    (sit ON the mesh ring, cover where it passes through)
+//   Center ring               r = 10   (spokes terminate on its outer edge)
+//   Center dot                r = 3
+//
+// Narrative layers visible simultaneously:
+//   - Hexagram (6 points)  → application delivery at every layer
+//   - Dashed mesh ring     → every node to every other (mesh topology)
+//   - Dashed hub spokes    → hub-and-spoke (star topology)
+//   - Lab + "Smith"        → carried in the forged/geometric feel of the mark
+
+interface Props {
+  size?: number;
+  variant?: 'dark' | 'light';
+  class?: string;
+}
+
+const { size = 96, variant = 'dark', class: className = '' } = Astro.props;
+
+const bg     = variant === 'dark' ? '#1C2B1A' : '#FFFFFF';
+const stroke = variant === 'dark' ? '#A8C490' : '#2D5A20';
+const node   = variant === 'dark' ? '#A8C490' : '#6B8C5A';
+const ring   = variant === 'dark' ? '#8FAF7A' : '#6B8C5A';
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 200 200"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="LabSmith Star Forge"
+>
+  <!-- Background fill -->
+  <circle cx="100" cy="100" r="95" fill={bg} />
+
+  <!-- Solid outer ring, sits outside the tips with a gap -->
+  <circle cx="100" cy="100" r="90" fill="none" stroke={stroke} stroke-width="1.5" />
+
+  <!-- Dashed MESH ring, passes through the 6 star tips -->
+  <circle
+    cx="100" cy="100" r="72"
+    fill="none"
+    stroke={ring}
+    stroke-width="1"
+    stroke-dasharray="4 3"
+    opacity="0.7"
+  />
+
+  <!-- Dashed HUB spokes, tip to center ring (six of them) -->
+  <line x1="100"    y1="28"  x2="100"    y2="90"  stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+  <line x1="162.35" y1="64"  x2="108.66" y2="95"  stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+  <line x1="162.35" y1="136" x2="108.66" y2="105" stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+  <line x1="100"    y1="172" x2="100"    y2="110" stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+  <line x1="37.65"  y1="136" x2="91.34"  y2="105" stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+  <line x1="37.65"  y1="64"  x2="91.34"  y2="95"  stroke={ring} stroke-width="1" stroke-dasharray="4 3" opacity="0.85" />
+
+  <!-- Hexagram: upward-pointing triangle -->
+  <polygon
+    points="100,28 37.65,136 162.35,136"
+    fill="none"
+    stroke={stroke}
+    stroke-width="1.75"
+    stroke-linejoin="round"
+  />
+
+  <!-- Hexagram: downward-pointing triangle -->
+  <polygon
+    points="100,172 162.35,64 37.65,64"
+    fill="none"
+    stroke={stroke}
+    stroke-width="1.75"
+    stroke-linejoin="round"
+  />
+
+  <!-- Tip dots (on top of mesh ring so they cleanly cover the intersections) -->
+  <circle cx="100"    cy="28"  r="7" fill={node} />
+  <circle cx="162.35" cy="64"  r="7" fill={node} />
+  <circle cx="162.35" cy="136" r="7" fill={node} />
+  <circle cx="100"    cy="172" r="7" fill={node} />
+  <circle cx="37.65"  cy="136" r="7" fill={node} />
+  <circle cx="37.65"  cy="64"  r="7" fill={node} />
+
+  <!-- Center ring and dot -->
+  <circle cx="100" cy="100" r="10" fill="none" stroke={stroke} stroke-width="1.5" />
+  <circle cx="100" cy="100" r="3"  fill={node} />
+</svg>
